@@ -3,8 +3,8 @@ unit-line: line origin unit
 
 origin-perp-a-point: inter yin unit-circle unit-line
 origin-perp-b-point: inter yang unit-circle unit-line
-#origin-perp-a-circle: circle origin-perp-a-point origin-perp-b-point
-#origin-perp-b-cirlce: circle origin-perp-b-point origin-perp-a-point
+origin-perp-a-circle: circle origin-perp-a-point origin-perp-b-point
+origin-perp-b-cirlce: circle origin-perp-b-point origin-perp-a-point
 #origin-perp-point: inter yang origin-perp-a-circle origin-perp-b-circle
 #origin-perp: line origin origin-perp-point
 

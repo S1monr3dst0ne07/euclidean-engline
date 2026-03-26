@@ -2,6 +2,7 @@
 
 import sys, math
 from dataclasses import dataclass
+import svg
 
 with open(sys.argv[1], 'r') as f:
     lx = map(str.strip, f.readlines())
@@ -171,9 +172,42 @@ for l in lx:
 
                     
 
-             
+elements = [] 
 
 
+for con in constructs.values():
+    if type(con) is Circle:
+        elements.append(svg.Circle(
+            cx = con.mid.x,
+            cy = con.mid.y,
+            r  = con.radius(),
+            stroke='black',
+            fill='none',
+            stroke_width='0.1%'
+        ))
+
+    if type(con) is Line:
+        elements.append(svg.Line(
+            x1 = con.fst.x,
+            x2 = con.snd.x,
+            y1 = con.fst.y,
+            y2 = con.snd.y,
+            stroke='black',
+            stroke_width='0.1%'
+        ))
+
+for point in points.values():
+    elements.append(svg.Circle(
+        cx = point.x,
+        cy = point.y,
+        r  = 0.05,
+        stroke='none',
+        fill  ='red',
+    ))
+   
+canvas = svg.SVG(width=1000, height=1000, elements=elements, viewBox=svg.ViewBoxSpec(-5, -5, 10, 10))
+with open('build.svg', 'w') as f:
+    f.write(str(canvas))
     
 
 print(constructs)
