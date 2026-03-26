@@ -64,10 +64,14 @@ def circle_circle_intersect(alpha, beta):
     h = math.sqrt(r0 ** 2 - a ** 2)
     x2 = x0 + a*dx/mid_dist
     y2 = y0 + a*dy/mid_dist
+
     x3 = x2 + h*dy/mid_dist
     y3 = y2 - h*dx/mid_dist
 
-    return Point(x2, y2), Point(x3, y3)
+    x4 = x2 - h*dy/mid_dist
+    y4 = y2 + h*dx/mid_dist
+
+    return Point(x3, y3), Point(x4, y4)
 
 def line_line_intersect(alpha, beta):
     
@@ -127,21 +131,26 @@ def circle_line_intersect(circle, line):
 
 
 
+#elements to render
+show = list()
+
 for l in lx:
     if not l.strip(): continue
     if l.startswith('#'): continue
-    name, tail = ([None] if ':' not in l else []) + l.split(':', 1)
+    name_raw, tail = ([None] if ':' not in l else []) + l.split(':', 1)
     terms = list(filter(lambda x: len(x) > 0, tail.split(' ')))
+
+    name = name_raw.strip('-')
 
     print(f">>>: {name}")
 
     match terms:
         case 'circle', mid, rad:
-            c = Circle(points[mid], points[rad])
-            constructs[name] = c
+            obj = Circle(points[mid], points[rad])
+            constructs[name] = obj
         case 'line', fst, snd:
-            c = Line(points[fst], points[snd])
-            constructs[name] = c
+            obj = Line(points[fst], points[snd])
+            constructs[name] = obj
         case 'inter', polarity, alpha_name, beta_name:
             alpha = constructs[alpha_name]
             beta  = constructs[beta_name]
@@ -161,22 +170,21 @@ for l in lx:
                 
                   
             match polarity:
-                case 'yin':
-                    points[name] = p1
-                case 'yang':
-                    points[name] = p2
+                case 'yin':  obj = p1
+                case 'yang': obj = p2
                 case x:
                     print(f"Polarity '{x}' of intersect is neither yin nor yang.")
                     sys.exit(1)
 
-                
+            points[name] = obj
+
+    if not name_raw.startswith('-'):
+        show.append(obj)
 
                     
 
 elements = [] 
-
-
-for con in constructs.values():
+for con in show:
     if type(con) is Circle:
         elements.append(svg.Circle(
             cx = con.mid.x,
@@ -197,14 +205,14 @@ for con in constructs.values():
             stroke_width='0.1%'
         ))
 
-for point in points.values():
-    elements.append(svg.Circle(
-        cx = point.x,
-        cy = point.y,
-        r  = 0.05,
-        stroke='none',
-        fill  ='red',
-    ))
+    if type(con) is Point:
+        elements.append(svg.Circle(
+            cx = con.x,
+            cy = con.y,
+            r  = 0.05,
+            stroke='none',
+            fill  ='red',
+        ))
    
 canvas = svg.SVG(width=1000, height=1000, elements=elements, viewBox=svg.ViewBoxSpec(-5, -5, 10, 10))
 with open('build.svg', 'w') as f:
