@@ -1,0 +1,16 @@
+unit-circle: circle origin unit
+
+line-a: line origin unit
+line-b: line origin tinu
+
+point-a: inter yin unit-circle line-a
+point-b: inter yin unit-circle line-b
+
+circle-a: circle point-a origin
+circle-b: circle point-b origin
+
+point-angl: inter yang circle-a circle-b
+line-angl : line origin point-angl
+
+
+

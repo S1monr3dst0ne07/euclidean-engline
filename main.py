@@ -34,6 +34,7 @@ class Line:
 points = {
     'origin' : Point(x=0, y=0),
     'unit'   : Point(x=1, y=0),
+    'tinu'   : Point(x=0, y=1),
 }
 
 constructs = {
