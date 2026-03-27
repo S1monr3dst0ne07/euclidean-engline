@@ -1,0 +1,37 @@
+
+
+-unit-circle:  circle origin unit
+-other-circle: circle unit origin
+
+-yonder-point: inter yin unit-circle other-circle
+-yonder-circle: circle yonder-point origin
+
+-point-a: inter yin unit-circle yonder-circle
+-circle-a: circle point-a yonder-point
+-point-b: inter yin circle-a yonder-circle
+-circle-b: circle point-b yonder-point
+-point-c: inter yin circle-b yonder-circle
+-circle-c: circle point-c yonder-point
+-point-d: inter yin circle-c yonder-circle
+
+-line-a: line origin yonder-point
+-line-b: line yonder-point unit
+-line-c: line unit origin
+
+-line-spoke-a: line yonder-point point-a
+-line-spoke-b: line yonder-point point-b
+-line-spoke-c: line yonder-point point-c
+-line-spoke-d: line yonder-point point-d
+-line-spoke-e: line yonder-point origin
+-line-spoke-f: line yonder-point unit
+
+line-circum-a: line point-a point-b
+line-circum-b: line point-b point-c
+line-circum-c: line point-c point-d
+line-circum-d: line point-d unit
+line-circum-e: line unit    origin
+line-circum-f: line origin  point-a
+
+
+
+
