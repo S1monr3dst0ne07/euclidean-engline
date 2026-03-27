@@ -1,0 +1,11 @@
+
+
+-unit-circle:  circle origin unit
+-other-circle: circle unit origin
+
+-yonder-point: inter yin unit-circle other-circle
+
+line-a: line origin yonder-point
+line-b: line yonder-point unit
+line-c: line unit origin
+
