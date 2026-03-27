@@ -1,0 +1,38 @@
+
+unit-circle: circle origin unit
+
+-unit-line: line origin unit
+-tinu-line: line origin tinu
+
+-half-circle:  circle tinu origin
+-half-point-a: inter yin  half-circle unit-circle 
+-half-point-b: inter yang half-circle unit-circle
+-half-line:    line half-point-a half-point-b
+
+-small-point:  inter yin tinu-line half-line
+-small-circle: circle small-point origin
+
+-crazy-line: line unit small-point
+-crazy-point: inter yang crazy-line small-circle
+
+-big-circle: circle unit crazy-point
+
+-other-unit-point: inter yin unit-line unit-circle
+
+
+-evil-point-a: inter yin  big-circle unit-circle
+-evil-point-b: inter yang big-circle unit-circle
+
+-measure-circle-a: circle evil-point-b other-unit-point
+-measure-circle-b: circle evil-point-a other-unit-point
+
+-evil-point-c: inter yin  measure-circle-a unit-circle
+-evil-point-d: inter yang measure-circle-a unit-circle
+-evil-point-e: inter yang  measure-circle-b unit-circle
+
+evil-line-a: line evil-point-a evil-point-b
+evil-line-d: line evil-point-c evil-point-a
+evil-line-b: line evil-point-d evil-point-c
+evil-line-c: line evil-point-d evil-point-e
+evil-line-d: line evil-point-e evil-point-b
+
